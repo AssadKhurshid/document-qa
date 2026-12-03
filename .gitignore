@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+CLAUDE.local.md
+.env
+# downloaded laws, indexes and real letters stay out of git
+data/
+out/

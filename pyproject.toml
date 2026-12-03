@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-qa"
+version = "0.1.0"
+description = "Questions about German official letters answered from the law itself: retrieval with a measured hit-rate, cited answers, FastAPI + TypeScript on Azure"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
