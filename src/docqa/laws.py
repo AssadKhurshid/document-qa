@@ -9,7 +9,9 @@ Norms without a § number (title page, table of contents, annexes) and repealed 
 is the unit we retrieve and cite: small enough to point at, big enough to answer a question.
 """
 
+import io
 import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import dataclass
 
 
@@ -32,8 +34,12 @@ def _flat(element: ET.Element | None) -> str:
 
 
 def parse_law(xml: bytes) -> list[Section]:
+    root = ET.fromstring(xml)
+    # The official short name (amtabk, "AufenthG") is how letters cite a law; only the first norm
+    # has it. jurabk ("AufenthG 2004") is on every norm and is the fallback (SGB 2 has no amtabk).
+    law = _flat(root.find("norm/metadaten/amtabk")) or _flat(root.find("norm/metadaten/jurabk"))
     sections = []
-    for norm in ET.fromstring(xml).iter("norm"):
+    for norm in root.iter("norm"):
         number = _flat(norm.find("metadaten/enbez"))
         content = norm.find("textdaten/text/Content")
         if not number.startswith("§") or content is None:
@@ -43,10 +49,17 @@ def parse_law(xml: bytes) -> list[Section]:
             continue
         sections.append(
             Section(
-                law=_flat(norm.find("metadaten/jurabk")),
+                law=law,
                 number=number,
                 title=_flat(norm.find("metadaten/titel")),
                 text="\n".join(paragraphs),
             )
         )
     return sections
+
+
+def xml_from_zip(data: bytes) -> bytes:
+    """The law's XML from the site's xml.zip (some zips also hold images of tables or forms)."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        (name,) = [n for n in archive.namelist() if n.endswith(".xml")]
+        return archive.read(name)

@@ -29,4 +29,4 @@ Milestones (tick them in the 365 Build Log):
 6. Docker, Azure deploy via GitHub Actions, README (results, limitations). Create the Azure free
    account only in this week: its credit lasts 30 days
 
-Current status: skeleton + XML section parser. Next: download script (milestone 1).
+Current status: milestone 1 done (6 laws, 1,237 sections in data/sections.jsonl). Next: eval set + BM25 (milestone 2).
