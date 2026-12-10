@@ -10,7 +10,7 @@ Understand German official letters by asking the law itself. A question such as 
 | _tbd_ | | |
 
 ## Eval set
-[`eval/questions.jsonl`](eval/questions.jsonl): 63 questions of the kind people ask about official letters, each with the § (one or two) that answers it. Every question is in English, the language of the target users (people who struggle with German letters), and in German, so the gap between the two can be measured: word-matching retrieval like BM25 finds almost nothing when the query and the law are in different languages ([Kapoor et al., 2025](https://arxiv.org/html/2511.19324v1)).
+[`eval/questions.jsonl`](eval/questions.jsonl): 63 questions of the kind people ask about official letters, each with the § (one or two) that answers it. Every question is in English, the language of the target users (people who struggle with German letters), and in German, so the gap between the two can be measured: word-matching retrieval like BM25 finds almost nothing when the query and the law are in different languages ([arXiv 2511.19324](https://arxiv.org/html/2511.19324v1)).
 
 | Law | Questions | | Type | Questions |
 | --- | --- | --- | --- | --- |
