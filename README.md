@@ -9,6 +9,20 @@ Understand German official letters by asking the law itself. A question such as 
 | --- | --- | --- |
 | _tbd_ | | |
 
+## Eval set
+[`eval/questions.jsonl`](eval/questions.jsonl): 63 questions of the kind people ask about official letters, each with the § (one or two) that answers it. Every question is in English, the language of the target users (people who struggle with German letters), and in German, so the gap between the two can be measured: word-matching retrieval like BM25 finds almost nothing when the query and the law are in different languages ([Kapoor et al., 2025](https://arxiv.org/html/2511.19324v1)).
+
+| Law | Questions | | Type | Questions |
+| --- | --- | --- | --- | --- |
+| AufenthG | 16 | | procedure | 14 |
+| SGB 2 | 13 | | deadline | 13 |
+| AO | 12 | | right | 12 |
+| BMG | 11 | | money | 10 |
+| VwGO | 6 | | obligation | 9 |
+| VwVfG | 5 | | penalty | 5 |
+
+Each gold § was checked against the law text of 4 Dec 2026. The set is a first draft: one person wrote it, a second review is still to do, and it is frozen before any retriever is tuned on it. A larger public set exists for German civil law ([GerLayQA](https://aclanthology.org/2024.eacl-long.122.pdf), BGB only), but not for these laws.
+
 ## Run it
 ```bash
 pip install -e ".[dev]"

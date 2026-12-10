@@ -29,4 +29,4 @@ Milestones (tick them in the 365 Build Log):
 6. Docker, Azure deploy via GitHub Actions, README (results, limitations). Create the Azure free
    account only in this week: its credit lasts 30 days
 
-Current status: milestone 1 done (6 laws, 1,237 sections in data/sections.jsonl). Next: eval set + BM25 (milestone 2).
+Current status: eval set drafted (63 questions, EN + DE, gold § checked against the 4 Dec text; second review pending). Next: BM25 on English vs German questions, hit-rate and recall @1/3/5/10.
